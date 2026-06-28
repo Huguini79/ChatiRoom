@@ -1,0 +1,11 @@
+<h2>Mensajes</h2>
+<div>
+    @for(message of messages; track $index)
+    {
+        {{ message }}
+        <br>
+    }
+    <br>
+    <input placeholder="Escribe tu mensaje..." #mensaje>
+    <button (click)="sendMessage(mensaje.value)">Enviar mensaje</button>
+</div>

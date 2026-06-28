@@ -1,0 +1,29 @@
+<h1>Perfil de Usuario</h1>
+
+
+@if (auth.isLoading$ | async) {
+
+<div>Cargando...</div>
+
+} @else {
+  @if ((auth.isAuthenticated$ | async) && (auth.user$ | async); as user) {
+
+    <h1>Hola {{ user.name }}</h1>
+  <p>Sesión iniciada como {{ user.email }}</p>
+  {{ getProfile(user.name ?? '', user.email ?? '') }}
+  <button (click)="Logout()">Cerrar Sesión</button>
+
+  } @else {
+
+  @if (auth.error$ | async; as error) {
+  <p>Error: {{ error.message }}</p>
+  }
+
+  <button (click)="auth.loginWithRedirect({ authorizationParams: { screen_hint: 'signup' } })">
+    Registro
+  </button>
+  <br><br>
+  <button (click)="auth.loginWithRedirect()">Iniciar Sesión</button>
+
+  }
+}
