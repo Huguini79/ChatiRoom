@@ -1,6 +1,6 @@
 <h2>Mensajes</h2>
 <div>
-    @for(message of messages; track $index)
+    @for(message of messages(); track $index)
     {
         {{ message }}
         <br>

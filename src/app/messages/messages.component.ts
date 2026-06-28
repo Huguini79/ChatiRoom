@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core'
+import { Component, inject, signal, OnInit } from '@angular/core'
 import { SocketService } from '../socket/socket.service'
 import { Login } from '../login/login.component'
 
@@ -10,7 +10,7 @@ import { Login } from '../login/login.component'
 
 export class Messages implements OnInit
 {
-    messages: string[] = [];
+    messages = signal<string[]>([]);
     protected login = inject(Login);
     constructor(private socketService: SocketService) {}
 
@@ -18,7 +18,7 @@ export class Messages implements OnInit
     {
         this.socketService.onMessage((msg: string) =>
         {
-            this.messages.push(msg);
+            this.messages.update(currentMessages => [...currentMessages, msg]);
         })
     }
 
